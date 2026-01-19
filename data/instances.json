@@ -1,0 +1,31 @@
+[
+  {
+    "id": "05a7a658-dc5a-4cd9-964c-ac24bb718850",
+    "companyName": "Nvidia",
+    "jobTitle": "Software Engineer",
+    "selectedBlocks": {
+      "9cda9ed9-5c5c-41ab-9237-acf0b844faa2": true,
+      "05c62693-c36b-422b-98bb-f5f52d5f0286": true,
+      "587aecea-8310-413a-946d-5423887b67e4": true,
+      "09f66107-98c5-4309-8a28-08149ba7cd48": true,
+      "089d6ebe-8a3f-4b64-9703-db638ea6a18b": true,
+      "afb8c117-654a-4802-a9f4-c477919c1654": true,
+      "b4e72211-67f3-41c8-891e-038175ffe5e1": true,
+      "8c1f3c2b-e09c-4e32-ae1b-354bd79537dd": true,
+      "a3e11a3a-da67-42ab-9e55-626e32cebbb8": true,
+      "74aec134-bd4d-41f9-bec8-9a714bb00733": true,
+      "00f64b4f-e052-46af-9a69-a2d21b85fa35": true,
+      "3d5a48ca-06c2-4b72-a60b-43bd6b16730d": true,
+      "3fb9a0c9-59c9-491a-a244-9b465cbe5af2": true,
+      "80976092-37c1-430c-9944-faa6975a0ff7": true,
+      "7d5da122-0643-4242-aed0-05b063f87e0e": true,
+      "2297802c-1ed8-4dfe-a2db-c9075fbab986": true,
+      "2a7b7ddf-2aa2-4b5b-85c1-bde76ec969f1": true,
+      "ab412e7f-fdf5-4b6a-ac24-1f0d4f2f128b": true,
+      "5a1bb00a-a77f-4a3b-965b-5e6b7fe1e26f": true
+    },
+    "selectedVariants": {},
+    "createdAt": "2026-01-19T07:36:14.414Z",
+    "updatedAt": "2026-01-19T07:36:14.414Z"
+  }
+]

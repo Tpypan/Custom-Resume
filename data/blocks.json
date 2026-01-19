@@ -1,0 +1,154 @@
+[
+  {
+    "id": "9cda9ed9-5c5c-41ab-9237-acf0b844faa2",
+    "type": "experience",
+    "section": "Header",
+    "content": "%-------------------------\n% Resume in Latex\n% Author : Jake Gutierrez\n% Based off of: https://github.com/sb2nov/resume\n% License : MIT\n%------------------------\n\n\\documentclass[letterpaper,11pt]{article}\n\n\\usepackage{paracol}\n\\usepackage{fontawesome5}\n\\usepackage{latexsym}\n\\usepackage[empty]{fullpage}\n\\usepackage{titlesec}\n\\usepackage{marvosym}\n\\usepackage[usenames,dvipsnames]{color}\n\\usepackage{verbatim}\n\\usepackage{enumitem}\n\\usepackage[hidelinks]{hyperref}\n\\usepackage{fancyhdr}\n\\usepackage[english]{babel}\n\\usepackage{tabularx}\n\\input{glyphtounicode}\n\n\\newenvironment{onecolentry}{\n    \\begin{adjustwidth}{\n        0 cm + 0.00001 cm\n    }{\n        0 cm + 0.00001 cm\n    }\n}{\n    \\end{adjustwidth}\n} \n\n%----------FONT OPTIONS----------\n% sans-serif\n% \\usepackage[sfdefault]{FiraSans}\n% \\usepackage[sfdefault]{roboto}\n% \\usepackage[sfdefault]{noto-sans}\n% \\usepackage[default]{sourcesanspro}\n\n% serif\n% \\usepackage{CormorantGaramond}\n% \\usepackage{charter}\n% ---- Old CV entry helpers (no extra packages needed) ----\n% Alias used by your links in Research/Projects\n\n% Simple full-width block (spacing only; no adjustwidth dependency)\n\\makeatletter\n\\@ifundefined{onecolentry}{\n  \\newenvironment{onecolentry}{\\par\\vspace{0.2em}}{\\par\\vspace{0.2em}}\n}{\n  % If already defined in this doc, replace it to avoid adjustwidth\n  \\renewenvironment{onecolentry}{\\par\\vspace{0.2em}}{\\par\\vspace{0.2em}}\n}\n\\makeatother\n\n% Two-column entry: left = freeform content, right = the argument you pass\n% Example usage:\n%   \\begin{twocolentry}{University of Toronto (2024)}\n%     \\textbf{Title}\\\\\n%     \\hrefWithoutArrow{...}{\\faNewspaper~...}\n%   \\end{twocolentry}\n\\newenvironment{twocolentry}[1]{%\n  \\begingroup\n  % width split: left natural, right raggedleft; uses tabular* fill glue\n  \\def\\rightcol{#1}%\n  \\begin{tabular*}{\\textwidth}{@{}p{\\dimexpr\\textwidth-4.5cm\\relax}@{\\extracolsep{\\fill}}r@{}}\n}{%\n  & \\rightcol\\\\\n  \\end{tabular*}%\n  \\par\\endgroup\n}\n% ---------------------------------------------------------\n\n\n\\pagestyle{fancy}\n\\fancyhf{} % clear all header and footer fields\n\\fancyfoot{}\n\\renewcommand{\\headrulewidth}{0pt}\n\\renewcommand{\\footrulewidth}{0pt}\n\n% Adjust margins\n\\addtolength{\\oddsidemargin}{-0.5in}\n\\addtolength{\\evensidemargin}{-0.5in}\n\\addtolength{\\textwidth}{1in}\n\\addtolength{\\topmargin}{-.5in}\n\\addtolength{\\textheight}{1.0in}\n\n\\urlstyle{same}\n\n\\raggedbottom\n\\raggedright\n\\setlength{\\tabcolsep}{0in}\n\n% Sections formatting\n\\titleformat{\\section}{\n  \\vspace{-4pt}\\scshape\\raggedright\\large\n}{}{0em}{}[\\color{black}\\titlerule \\vspace{-5pt}]\n\n% Ensure that generate pdf is machine readable/ATS parsable\n\\pdfgentounicode=1\n\n%-------------------------\n% Custom commands\n\\newcommand{\\resumeItem}[1]{\n  \\item\\small{\n    {#1 \\vspace{-2pt}}\n  }\n}\n\n\\newcommand{\\resumeSubheading}[4]{\n  \\vspace{-2pt}\\item\n    \\begin{tabular*}{0.97\\textwidth}[t]{l@{\\extracolsep{\\fill}}r}\n      \\textbf{#1} & #2 \\\\\n      \\textit{\\small#3} & \\textit{\\small #4} \\\\\n    \\end{tabular*}\\vspace{-7pt}\n}\n\n\\newcommand{\\resumeSubSubheading}[2]{\n    \\item\n    \\begin{tabular*}{0.97\\textwidth}{l@{\\extracolsep{\\fill}}r}\n      \\textit{\\small#1} & \\textit{\\small #2} \\\\\n    \\end{tabular*}\\vspace{-7pt}\n}\n\n\\newcommand{\\resumeProjectHeading}[2]{\n    \\item\n    \\begin{tabular*}{0.97\\textwidth}{l@{\\extracolsep{\\fill}}r}\n      \\small#1 & #2 \\\\\n    \\end{tabular*}\\vspace{-7pt}\n}\n\n\\newcommand{\\resumeSubItem}[1]{\\resumeItem{#1}\\vspace{-4pt}}\n\n\\renewcommand\\labelitemii{$\\vcenter{\\hbox{\\tiny$\\bullet$}}$}\n% Coursework line aligned with resumeSubheading width and font size\n\\newcommand{\\resumeCoursework}[1]{%\n  \\vspace{2pt}% extra space above (tweak to taste)\n  \\begin{tabular*}{0.97\\textwidth}[t]{l}\n    \\small #1\n  \\end{tabular*}\\vspace{-8pt}% tighten space below (tweak to taste)\n}\n\n\\newcommand{\\resumeSubHeadingListStart}{\\begin{itemize}[leftmargin=0.15in, label={}]}\n\\newcommand{\\resumeSubHeadingListEnd}{\\end{itemize}}\n\\newcommand{\\resumeItemListStart}{\\begin{itemize}}\n\\newcommand{\\resumeItemListEnd}{\\end{itemize}\\vspace{-5pt}}\n\n%-------------------------------------------\n%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%\n\n\n\\begin{document}\n\n%----------HEADING----------\n% \\begin{tabular*}{\\textwidth}{l@{\\extracolsep{\\fill}}r}\n%   \\textbf{\\href{http://sourabhbajaj.com/}{\\Large Sourabh Bajaj}} & Email : \\href{mailto:sourabh@sourabhbajaj.com}{sourabh@sourabhbajaj.com}\\\\s\n%   \\href{http://sourabhbajaj.com/}{http://www.sourabhbajaj.com} & Mobile : +1-123-456-7890 \\\\\n% \\end{tabular*}\n\n\\begin{center}\n    \\textbf{\\Huge \\scshape Zane Beeai} \\\\ \\vspace{1pt}\n    \\small +1 365-228-1966 $|$ \\href{mailto:zbeeai@uwaterloo.ca}{\\underline{zbeeai@uwaterloo.ca}} $|$ \\href{https://zanebeeai.com}{\\underline{https://zanebeeai.com}} $|$ \n    \\href{https://linkedin.com/in/zane-beeai}{\\underline{\\faLinkedin~/zane-beeai}} $|$\n    \\href{https://github.com/zanebeeai}{\\underline{\\faGithub~/zanebeeai}}\n\\end{center}\n\n\n%-----------EDUCATION-----------",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "05c62693-c36b-422b-98bb-f5f52d5f0286",
+    "type": "section_header",
+    "section": "Education",
+    "content": "\\section{Education}",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "587aecea-8310-413a-946d-5423887b67e4",
+    "type": "custom",
+    "section": "Education",
+    "content": "  \\resumeSubHeadingListStart",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "09f66107-98c5-4309-8a28-08149ba7cd48",
+    "type": "experience",
+    "section": "Education",
+    "content": "    \\resumeSubheading\n      {University of Waterloo}{Waterloo, ON}\n      {B.A.Sc. in Biomedical Engineering, Specialization in Biomechanics} {GPA: 3.92/4.0}% {Class of 2030}\n    \n    % \\resumeCoursework{\\textbf{Coursework:} Calculus I \\& II, Multivariable Calculus, Linear Algebra, Differential Equations, Physics I \\& II}\n    \\resumeCoursework{\\textbf{Activities:} AR for BME122 Data  \\& Algorithms, BME161 Intro Biomedical Design, Poker Club}\n  \\resumeSubHeadingListEnd\n\n\\vspace{-10pt}\n\n%\n% -----------PROGRAMMING SKILLS-----------\n% \\section{Technical Skills}\n % \\begin{itemize}[leftmargin=0.15in, label={}]\n %    \\small{\\item{\n %     \\textbf{Languages}{: Java, Python, Javascript, C\\#, C++, VHDL, Visual Basic, R, Matlab} \\\\\n %     \\textbf{Technical Applications}{:  Neural Networks (PyTorch, TensorFlow), RAG, GraphRAG, Signal Processing, CAS}\n %    }}\n % \\end{itemize}\n%  \\begin{itemize}[leftmargin=0.15in, label={}]\n%     \\small{\\item{\n%      \\textbf{Languages}{: Matlab, C++, Python, Java, Javascript, C\\#, VHDL, Visual Basic, R} \\\\\n%      % \\textbf{Frameworks}{: React, Node.js, MongoDB, LangChain} \\\\\n%      \\textbf{Frameworks}{: PyTorch, TensorFlow, OpenCV, Pinecone, LangChain, NumPy, SymPy, pandas, Matplotlib, Git}\n%     }}\n%     \\textbf {Manufacturing}{: Solidworks, FEA, Altium/PCB Design, Soldering, CNC, Welding}\n%           \\vspace{-0.5em}\n%  \\end{itemize}\n% \\vspace{-15pt}",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "089d6ebe-8a3f-4b64-9703-db638ea6a18b",
+    "type": "section_header",
+    "section": "Technical Skills",
+    "content": "\\section{Technical Skills}",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "afb8c117-654a-4802-a9f4-c477919c1654",
+    "type": "custom",
+    "section": "Technical Skills",
+    "content": "\\begin{itemize}[leftmargin=0.15in, label={}]\n  \\small{\\item{\n  \\textbf{Languages}{: Matlab, C++, Python, Java, Javascript, C\\#, VHDL, Visual Basic, R} \\\\\n    \\textbf{Robotics}{: BLDC motors \\& motor controllers, \\textbf{CAN}, UART, SPI/I2C, control loops, Simulink, ROS2, IK\\\\\n    % \\textbf{Languages}{: Python, Java, JavaScript, C++, C, MATLAB, R, C\\#, VHDL} \\\\\n    \\textbf {Manufacturing/EE}{: Solidworks, FEA, Altium/PCB Design, Soldering, CNC, Welding, Oscilloscope, Logic analyzer}\n  }\n  \\vspace{-0.5em}\n\\end{itemize}\n\\vspace{-15pt}\n\n\n\n% %-----------TECHNICAL SKILLS-----------\n% \\section{Technical Skills}\n% \\begin{itemize}[leftmargin=0.15in, label={}]\n%   \\small{\\item{\n%     \\textbf{Languages}{: Python, Java, JavaScript, C++, C, MATLAB, R, C\\#, VHDL} \\\\\n\n%     \\textbf{Software Engineering}{: Docker, API Design, Version Control (Git), Concurrent \\& Parallel Programming} \\\\\n\n%     \\textbf{Frameworks}{: React, Node.js, Next.js, REST APIs, MongoDB, PyTorch, TensorFlow, NumPy, OpenCV, Simulink}\n  \n%   }}\n%   \\vspace{-0.5em}\n% \\end{itemize}\n% \\vspace{-15pt}\n\n\n\n%-----------EXPERIENCE-----------",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "b4e72211-67f3-41c8-891e-038175ffe5e1",
+    "type": "section_header",
+    "section": "Experience",
+    "content": "\\section{Experience}",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "8c1f3c2b-e09c-4e32-ae1b-354bd79537dd",
+    "type": "custom",
+    "section": "Experience",
+    "content": "  \\resumeSubHeadingListStart",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "a3e11a3a-da67-42ab-9e55-626e32cebbb8",
+    "type": "experience",
+    "section": "Experience",
+    "content": "  \\resumeSubheading\n      {Research Intern}{Oct 2025 – Present}\n      {ESI Imaging}{Waterloo, ON}\n      \\resumeItemListStart\n  % \\resumeItem{Developing \\textbf{metasurface PCB arrays} and low-frequency antenna–metasurface integrations for the lab’s \\textbf{low-frequency EM mammography} system, inspired by recent LFEMF and metasurface–CNN modalities.}\n  \\resumeItem{Designed and built PCB-based \\textbf{antenna system}s and \\textbf{acoustic sensor arrays} for low-frequency medical imaging prototypes, combining hardware design with signal processing and embedded firmware with FPGA.}\n  \\resumeItem{Built a rapid \\textbf{antenna/metasurface design pipeline} and full \\textbf{CAD–manufacturing workflow} for assembling a functional breast-imaging prototype, optimizing reflection coefficients and frequency bands.}\n  \\resumeItem{Implemented embedded \\textbf{C++/Java firmware} for synchronized signal capture; introduced \\textbf{parallelized processing} methods with FPGA that more than quadrupled throughput for impression-map reconstruction.}\n\\resumeItemListEnd\n\n\n      % \\vspace{-1em}",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "74aec134-bd4d-41f9-bec8-9a714bb00733",
+    "type": "experience",
+    "section": "Experience",
+    "content": "    \\resumeSubheading\n      {Research Assistant}{Sept 2025 – Present}\n      {Advanced Concepts Research Lab (University of Waterloo)}{Waterloo, ON}\n      \\resumeItemListStart\n        \\resumeItem{(NDA-bound) Working on \\textbf{acoustics} for \\textbf{detections of biological anomalies} under Dr. Omar Rabahi.}\n        \\resumeItem{End-to-end development of scalable medical devices; \\textbf{PCB design}, clinical testing, \\textbf{signals and AI processing}.}\n        \\resumeItem{Designing \\textbf{acoustic sensor arrays} and firmware for synchronizing \\textbf{novel frequency signals}, real-time detection.}\n      \\resumeItemListEnd\n      \\vspace{-1em}",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "00f64b4f-e052-46af-9a69-a2d21b85fa35",
+    "type": "experience",
+    "section": "Experience",
+    "content": "    \\resumeSubheading\n      {Research Assistant}{July 2024 – June 2025}\n      {Sunnybrook Research Institute (FUS Lab)}{Toronto, ON}\n      \\resumeItemListStart\n        \\resumeItem{Researched microbubble cavitation in agarose vessels using simultaneous \\textbf{optical and acoustic data} to study antivascular therapy applications under Dr. David Goertz.}\n        \\resumeItem{Developed a custom \\textbf{MATLAB GUI} for real-time \\textbf{signal processing} and image segmentation, cutting manual analysis time by \\textbf{80\\%} and enabling high-throughput experimentation.}\n        \\resumeItem{Implemented \\textbf{SOTA object tracking models} and novel \\textbf{time-frequency transformations} to analyze micron-scale bubble dynamics, improving insight into therapeutic ultrasound mechanisms.}\n        \\resumeItem{Credited on thesis: \\href{https://utoronto.scholaris.ca/items/da5db722-1b02-4877-9407-d79576b7e383}{\\faNewspaper~X. Zhao, \\textit{Microscopy-Based Investigation of Microbubble Mediated Antivascular Ultrasound}}}\n      \\resumeItemListEnd\n\n    % \\resumeSubheading\n    %   {Founder}{Sept 2023 – April 2025}\n    %   {WOSS Robotics 8433}{Oakville, ON}\n    %   \\resumeItemListStart\n    %     \\resumeItem{Founded and scaled a competitive \\textbf{high school robotics program}, mentoring \\textbf{3 teams} through international-level competitions and achieving a \\textbf{Top 100 global skills ranking}.}\n    %     \\resumeItem{Secured over \\textbf{\\$14,000 in sponsorships} through partnerships with businesses and STEM organizations, funding expansion into advanced mechanical design, coding, and outreach initiatives, featured on\\textbf{ Oakville News}.}\n    %     \\resumeItem{Led teams to earn \\textbf{provincial, national, and international awards} including \\textbf{Excellence} and \\textbf{Skills Ontario}, culminating in qualification for the \\textbf{VEX World Championships 2025}.}\n    %   \\resumeItemListEnd\n\n      % \\resumeSubheading\n      % {Pharmacy Assistant}{Aug 2023 – Dec 2023}\n      % {Mint Care Pharmacy}{Oakville, ON}\n      % \\resumeItemListStart\n      %   \\resumeItem{Assisting pharmacists with medication dispensing and customer service, worked part-time for four months.}\n      % \\resumeItemListEnd\n\n  \\resumeSubHeadingListEnd\n\n\\vspace{-13pt}",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "3d5a48ca-06c2-4b72-a60b-43bd6b16730d",
+    "type": "section_header",
+    "section": "Research",
+    "content": "\\section{Research}",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "3fb9a0c9-59c9-491a-a244-9b465cbe5af2",
+    "type": "custom",
+    "section": "Research",
+    "content": "\n\\begin{samepage}",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "80976092-37c1-430c-9944-faa6975a0ff7",
+    "type": "custom",
+    "section": "Research",
+    "content": "    \\begin{twocolentry}{University of Toronto (2024)}\n        \\textbf{TraceGR: Modular Spacetime Imaging using Null Geodesics in Raycasting}\\\\\n        \\href{https://doi.org/10.1109/URTC65039.2024.10937597}{\\faNewspaper~doi.org/10.1109/URTC65039.2024.10937597}\n    \\end{twocolentry}\n\n    \\vspace{0.05 cm}\n\n    \\begin{onecolentry}\n        \\textbf{Zane Beeai}, Aditya Makkar, Dr. Ahmed Ellithy\n\n        \\vspace{0.05 cm}\n\n        Led research under Dr. Ahmed Ellithy to create TraceGR: a null geodesic-based, modular\n        raycaster to produce spacetime images rivaled only by Christopher Nolan in Interstellar. Presented at\n        \\textbf{Canadian Undergraduate Math Conference (CUMC)} and \\textbf{MIT-IEEE URTC}; peer-reviewed\n        \\textit{IEEE Xplore} publication.\n    \\end{onecolentry}\n\\end{samepage}\n\n\n\\vspace{-10pt}\n%-----------PROJECTS-----------",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "7d5da122-0643-4242-aed0-05b063f87e0e",
+    "type": "section_header",
+    "section": "Projects",
+    "content": "\\section{Projects}",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "2297802c-1ed8-4dfe-a2db-c9075fbab986",
+    "type": "custom",
+    "section": "Projects",
+    "content": "\n    \\resumeSubHeadingListStart",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "2a7b7ddf-2aa2-4b5b-85c1-bde76ec969f1",
+    "type": "project",
+    "section": "Projects",
+    "content": "    \\resumeProjectHeading\n          {\\textbf{Exo-Ranger MK II - Exoskeleton} $|$ \\emph{C, C++, Simulink, Control Systems, Embedded, Robotics}}{\\href{https://github.com/zanebeeai/exoranger-mkii}{\\faGithub~/exoranger-mkii}}\n          \\resumeItemListStart\n            \\resumeItem{Building 9-DOF EMG-controlled exoskeleton arm with hybrid linear/rotational actuation, real-time inverse kinematics control. Custom magnetic encoders and neuromuscular signal processing, adds 40 lb curling force. Wrote custom C++ API for motor communication protocols over UART or CAN and IK ports from Simulink.}\n          \\resumeItemListEnd\n    \n     ",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "ab412e7f-fdf5-4b6a-ac24-1f0d4f2f128b",
+    "type": "project",
+    "section": "Projects",
+    "content": "      \\resumeProjectHeading\n          {\\textbf{WarRig X1 - Autonomous EV} $|$ \\emph{CAD, FEA, Circuit Design, Python, LiDAR, Computer Vision}}{\\href{https://github.com/zanebeeai/WarRig/blob/main/Warrig_X1__Electrathon_Engineering_Design_Report.pdf}{\\faGithub~/WarRig}}\n          \\resumeItemListStart\n            \\resumeItem{Designed and built 24V electric race car from scratch. Awarded Dennis Weishar Engineering Design Award at uWaterloo's EV Challenge. Funded by Town of Oakville for \\$12,000 to make the car \\textbf{self-driving} with CV/ML.}\n          \\resumeItemListEnd",
+    "isDefault": true,
+    "variants": []
+  },
+  {
+    "id": "5a1bb00a-a77f-4a3b-965b-5e6b7fe1e26f",
+    "type": "project",
+    "section": "Projects",
+    "content": "           \\resumeProjectHeading\n          {\\textbf{Voyager-O} $|$ \\emph{Three.js, WebGL, GLSL Shaders, React, Next.js, Computer Graphics, Generative AI}}{\\href{https://github.com/Sattelite-Campus/Voyager-O}{\\faGithub~/Voyager-O}}\n          \\resumeItemListStart\n            \\resumeItem{Top 40 teams/56,000 participants in NASA Space Apps Challenge. Integrated NASA/IPAC, Gaia, Star Chart datasets to render exoplanetary skies with efficient shaders, custom constellations, and generative AI stories.}\n          \\resumeItemListEnd\n\n          % \\resumeProjectHeading\n          % {\\textbf{Voyager-O} $|$ \\emph{Python, Three.js, Shaders, OpenAI API, NASA/IPAC, Gaia, Star Chart API}}{\\href{https://github.com/zanebeeai/Voyager-O}{\\faGithub~/Voyager-O}}\n          % \\resumeItemListStart\n          %   \\resumeItem{NASA Space Apps Challenge 2024 project expanding NASA’s \\emph{Eyes on Exoplanets} platform. Integrated datasets from NASA/IPAC Exoplanet Archive, Gaia, and Star Chart API for immersive, mathematically accurate exoplanetary sky visualizations.}\n          %   \\resumeItem{Developed interactive features such as custom constellation mapping, time-lapsed star movements, and exoplanet POV rendering with efficient GPU shader pipelines to reduce latency.}\n          %   \\resumeItem{Leveraged generative AI to create culturally relevant constellation stories based on user geodata, enabling applications in education, scientific visualization, and film/game production.}\n          % \\resumeItemListEnd\n\n    \\resumeSubHeadingListEnd\n\n\n\n\n%-------------------------------------------\n\\end{document}\n",
+    "isDefault": true,
+    "variants": []
+  }
+]
