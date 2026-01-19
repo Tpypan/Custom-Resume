@@ -1,0 +1,319 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{paracol}
+\usepackage{fontawesome5}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0 cm + 0.00001 cm
+    }{
+        0 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+} 
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+% ---- Old CV entry helpers (no extra packages needed) ----
+% Alias used by your links in Research/Projects
+
+% Simple full-width block (spacing only; no adjustwidth dependency)
+\makeatletter
+\@ifundefined{onecolentry}{
+  \newenvironment{onecolentry}{\par\vspace{0.2em}}{\par\vspace{0.2em}}
+}{
+  % If already defined in this doc, replace it to avoid adjustwidth
+  \renewenvironment{onecolentry}{\par\vspace{0.2em}}{\par\vspace{0.2em}}
+}
+\makeatother
+
+% Two-column entry: left = freeform content, right = the argument you pass
+% Example usage:
+%   \begin{twocolentry}{University of Toronto (2024)}
+%     \textbf{Title}\\
+%     \hrefWithoutArrow{...}{\faNewspaper~...}
+%   \end{twocolentry}
+\newenvironment{twocolentry}[1]{%
+  \begingroup
+  % width split: left natural, right raggedleft; uses tabular* fill glue
+  \def\rightcol{#1}%
+  \begin{tabular*}{\textwidth}{@{}p{\dimexpr\textwidth-4.5cm\relax}@{\extracolsep{\fill}}r@{}}
+}{%
+  & \rightcol\\
+  \end{tabular*}%
+  \par\endgroup
+}
+% ---------------------------------------------------------
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+% Coursework line aligned with resumeSubheading width and font size
+\newcommand{\resumeCoursework}[1]{%
+  \vspace{2pt}% extra space above (tweak to taste)
+  \begin{tabular*}{0.97\textwidth}[t]{l}
+    \small #1
+  \end{tabular*}\vspace{-8pt}% tighten space below (tweak to taste)
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+% \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+%   \textbf{\href{http://sourabhbajaj.com/}{\Large Sourabh Bajaj}} & Email : \href{mailto:sourabh@sourabhbajaj.com}{sourabh@sourabhbajaj.com}\\s
+%   \href{http://sourabhbajaj.com/}{http://www.sourabhbajaj.com} & Mobile : +1-123-456-7890 \\
+% \end{tabular*}
+
+\begin{center}
+    \textbf{\Huge \scshape Zane Beeai} \\ \vspace{1pt}
+    \small +1 365-228-1966 $|$ \href{mailto:zbeeai@uwaterloo.ca}{\underline{zbeeai@uwaterloo.ca}} $|$ \href{https://zanebeeai.com}{\underline{https://zanebeeai.com}} $|$ 
+    \href{https://linkedin.com/in/zane-beeai}{\underline{\faLinkedin~/zane-beeai}} $|$
+    \href{https://github.com/zanebeeai}{\underline{\faGithub~/zanebeeai}}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Waterloo}{Waterloo, ON}
+      {B.A.Sc. in Biomedical Engineering, Specialization in Biomechanics} {GPA: 3.92/4.0}% {Class of 2030}
+    
+    % \resumeCoursework{\textbf{Coursework:} Calculus I \& II, Multivariable Calculus, Linear Algebra, Differential Equations, Physics I \& II}
+    \resumeCoursework{\textbf{Activities:} AR for BME122 Data  \& Algorithms, BME161 Intro Biomedical Design, Poker Club}
+  \resumeSubHeadingListEnd
+
+\vspace{-10pt}
+
+%
+% -----------PROGRAMMING SKILLS-----------
+% \section{Technical Skills}
+ % \begin{itemize}[leftmargin=0.15in, label={}]
+ %    \small{\item{
+ %     \textbf{Languages}{: Java, Python, Javascript, C\#, C++, VHDL, Visual Basic, R, Matlab} \\
+ %     \textbf{Technical Applications}{:  Neural Networks (PyTorch, TensorFlow), RAG, GraphRAG, Signal Processing, CAS}
+ %    }}
+ % \end{itemize}
+%  \begin{itemize}[leftmargin=0.15in, label={}]
+%     \small{\item{
+%      \textbf{Languages}{: Matlab, C++, Python, Java, Javascript, C\#, VHDL, Visual Basic, R} \\
+%      % \textbf{Frameworks}{: React, Node.js, MongoDB, LangChain} \\
+%      \textbf{Frameworks}{: PyTorch, TensorFlow, OpenCV, Pinecone, LangChain, NumPy, SymPy, pandas, Matplotlib, Git}
+%     }}
+%     \textbf {Manufacturing}{: Solidworks, FEA, Altium/PCB Design, Soldering, CNC, Welding}
+%           \vspace{-0.5em}
+%  \end{itemize}
+% \vspace{-15pt}
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+  \textbf{Languages}{: Matlab, C++, Python, Java, Javascript, C\#, VHDL, Visual Basic, R} \\
+    \textbf{Robotics}{: BLDC motors \& motor controllers, \textbf{CAN}, UART, SPI/I2C, control loops, Simulink, ROS2, IK\\
+    % \textbf{Languages}{: Python, Java, JavaScript, C++, C, MATLAB, R, C\#, VHDL} \\
+    \textbf {Manufacturing/EE}{: Solidworks, FEA, Altium/PCB Design, Soldering, CNC, Welding, Oscilloscope, Logic analyzer}
+  }
+  \vspace{-0.5em}
+\end{itemize}
+\vspace{-15pt}
+
+
+
+% %-----------TECHNICAL SKILLS-----------
+% \section{Technical Skills}
+% \begin{itemize}[leftmargin=0.15in, label={}]
+%   \small{\item{
+%     \textbf{Languages}{: Python, Java, JavaScript, C++, C, MATLAB, R, C\#, VHDL} \\
+
+%     \textbf{Software Engineering}{: Docker, API Design, Version Control (Git), Concurrent \& Parallel Programming} \\
+
+%     \textbf{Frameworks}{: React, Node.js, Next.js, REST APIs, MongoDB, PyTorch, TensorFlow, NumPy, OpenCV, Simulink}
+  
+%   }}
+%   \vspace{-0.5em}
+% \end{itemize}
+% \vspace{-15pt}
+
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+  \resumeSubheading
+      {Research Intern}{Oct 2025 – Present}
+      {ESI Imaging}{Waterloo, ON}
+      \resumeItemListStart
+  % \resumeItem{Developing \textbf{metasurface PCB arrays} and low-frequency antenna–metasurface integrations for the lab’s \textbf{low-frequency EM mammography} system, inspired by recent LFEMF and metasurface–CNN modalities.}
+  \resumeItem{Designed and built PCB-based \textbf{antenna system}s and \textbf{acoustic sensor arrays} for low-frequency medical imaging prototypes, combining hardware design with signal processing and embedded firmware with FPGA.}
+  \resumeItem{Built a rapid \textbf{antenna/metasurface design pipeline} and full \textbf{CAD–manufacturing workflow} for assembling a functional breast-imaging prototype, optimizing reflection coefficients and frequency bands.}
+  \resumeItem{Implemented embedded \textbf{C++/Java firmware} for synchronized signal capture; introduced \textbf{parallelized processing} methods with FPGA that more than quadrupled throughput for impression-map reconstruction.}
+\resumeItemListEnd
+
+
+      % \vspace{-1em}
+    \resumeSubheading
+      {Research Assistant}{Sept 2025 – Present}
+      {Advanced Concepts Research Lab (University of Waterloo)}{Waterloo, ON}
+      \resumeItemListStart
+        \resumeItem{(NDA-bound) Working on \textbf{acoustics} for \textbf{detections of biological anomalies} under Dr. Omar Rabahi.}
+        \resumeItem{End-to-end development of scalable medical devices; \textbf{PCB design}, clinical testing, \textbf{signals and AI processing}.}
+        \resumeItem{Designing \textbf{acoustic sensor arrays} and firmware for synchronizing \textbf{novel frequency signals}, real-time detection.}
+      \resumeItemListEnd
+      \vspace{-1em}
+    \resumeSubheading
+      {Research Assistant}{July 2024 – June 2025}
+      {Sunnybrook Research Institute (FUS Lab)}{Toronto, ON}
+      \resumeItemListStart
+        \resumeItem{Researched microbubble cavitation in agarose vessels using simultaneous \textbf{optical and acoustic data} to study antivascular therapy applications under Dr. David Goertz.}
+        \resumeItem{Developed a custom \textbf{MATLAB GUI} for real-time \textbf{signal processing} and image segmentation, cutting manual analysis time by \textbf{80\%} and enabling high-throughput experimentation.}
+        \resumeItem{Implemented \textbf{SOTA object tracking models} and novel \textbf{time-frequency transformations} to analyze micron-scale bubble dynamics, improving insight into therapeutic ultrasound mechanisms.}
+        \resumeItem{Credited on thesis: \href{https://utoronto.scholaris.ca/items/da5db722-1b02-4877-9407-d79576b7e383}{\faNewspaper~X. Zhao, \textit{Microscopy-Based Investigation of Microbubble Mediated Antivascular Ultrasound}}}
+      \resumeItemListEnd
+
+
+
+  \resumeSubHeadingListEnd
+
+\vspace{-13pt}
+\section{Research}
+
+\begin{samepage}
+    \begin{twocolentry}{University of Toronto (2024)}
+        \textbf{TraceGR: Modular Spacetime Imaging using Null Geodesics in Raycasting}\\
+        \href{https://doi.org/10.1109/URTC65039.2024.10937597}{\faNewspaper~doi.org/10.1109/URTC65039.2024.10937597}
+    \end{twocolentry}
+
+    \vspace{0.05 cm}
+
+    \begin{onecolentry}
+        \textbf{Zane Beeai}, Aditya Makkar, Dr. Ahmed Ellithy
+
+        \vspace{0.05 cm}
+
+        Led research under Dr. Ahmed Ellithy to create TraceGR: a null geodesic-based, modular
+        raycaster to produce spacetime images rivaled only by Christopher Nolan in Interstellar. Presented at
+        \textbf{Canadian Undergraduate Math Conference (CUMC)} and \textbf{MIT-IEEE URTC}; peer-reviewed
+        \textit{IEEE Xplore} publication.
+    \end{onecolentry}
+\end{samepage}
+
+
+\vspace{-10pt}
+%-----------PROJECTS-----------
+\section{Projects}
+
+    \resumeSubHeadingListStart
+    \resumeProjectHeading
+          {\textbf{Exo-Ranger MK II - Exoskeleton} $|$ \emph{C, C++, Simulink, Control Systems, Embedded, Robotics}}{\href{https://github.com/zanebeeai/exoranger-mkii}{\faGithub~/exoranger-mkii}}
+          \resumeItemListStart
+            \resumeItem{Building 9-DOF EMG-controlled exoskeleton arm with hybrid linear/rotational actuation, real-time inverse kinematics control. Custom magnetic encoders and neuromuscular signal processing, adds 40 lb curling force. Wrote custom C++ API for motor communication protocols over UART or CAN and IK ports from Simulink.}
+          \resumeItemListEnd
+    
+     
+      \resumeProjectHeading
+          {\textbf{WarRig X1 - Autonomous EV} $|$ \emph{CAD, FEA, Circuit Design, Python, LiDAR, Computer Vision}}{\href{https://github.com/zanebeeai/WarRig/blob/main/Warrig_X1__Electrathon_Engineering_Design_Report.pdf}{\faGithub~/WarRig}}
+          \resumeItemListStart
+            \resumeItem{Designed and built 24V electric race car from scratch. Awarded Dennis Weishar Engineering Design Award at uWaterloo's EV Challenge. Funded by Town of Oakville for \$12,000 to make the car \textbf{self-driving} with CV/ML.}
+          \resumeItemListEnd
+           \resumeProjectHeading
+          {\textbf{Voyager-O} $|$ \emph{Three.js, WebGL, GLSL Shaders, React, Next.js, Computer Graphics, Generative AI}}{\href{https://github.com/Sattelite-Campus/Voyager-O}{\faGithub~/Voyager-O}}
+          \resumeItemListStart
+            \resumeItem{Top 40 teams/56,000 participants in NASA Space Apps Challenge. Integrated NASA/IPAC, Gaia, Star Chart datasets to render exoplanetary skies with efficient shaders, custom constellations, and generative AI stories.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+%-------------------------------------------
+\end{document}
